@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F6F8FA] text-[#253449] dark:bg-[#0B1623] dark:text-slate-100;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 7 7;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@layer components {
+  .ft-card {
+    @apply bg-white dark:bg-[#132235] rounded-2xl border border-[#E5EAF0] dark:border-slate-700/60 shadow-card transition-all duration-200;
+  }
+
+  .ft-card-interactive {
+    @apply ft-card hover:-translate-y-0.5 hover:shadow-card-hover hover:border-[#D0DCE8] dark:hover:border-slate-600;
+  }
+
+  .ft-input {
+    @apply w-full rounded-xl border border-[#D7E0EA] dark:border-slate-600 bg-white dark:bg-[#0F1C2E] px-3.5 py-2.5 text-sm text-[#253449] dark:text-slate-100 placeholder-slate-400 focus:border-[#142B45] dark:focus:border-[#16A779] focus:outline-none focus:ring-2 focus:ring-[#142B45]/10 dark:focus:ring-[#16A779]/20 transition-colors;
+  }
+
+  .ft-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5;
+  }
+
+  .ft-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#142B45] hover:bg-[#1D3E63] active:scale-[0.99] text-white font-semibold text-sm px-4 py-2.5 transition-all duration-150 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ft-btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A779] hover:bg-[#128E67] active:scale-[0.99] text-white font-semibold text-sm px-4 py-2.5 transition-all duration-150 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ft-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#D7E0EA] dark:border-slate-600 bg-white dark:bg-[#132235] hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] text-[#253449] dark:text-slate-200 font-semibold text-sm px-4 py-2.5 transition-all duration-150 disabled:opacity-60;
+  }
+}
